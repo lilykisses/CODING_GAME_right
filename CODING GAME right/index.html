@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+
+        <!-- Judul yang tampil di tab browser -->
+        <title>Mini Game MPP DKV</title>
+        
+        <!-- supaya responsive di HP --> 
+        <meta name="viewport" content="windth=device-width, initial-scale=1.0">
+    
+    <!-- Import Font dari Google Font -->
+    <link href ="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800;$display=swap" rell="stylesheet">
+
+    <style>
+        /* =========================
+        RESET DASAR CSS
+        Menghilangkan margin & padding bawaan browser
+        =========================*/
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* =========================
+        BACKGROUND UTAMA
+        Gradient pink aesthetic
+        =========================*/
+        body {
+            background: linear-gradient(135deg, #933B5B, #B5728A);
+            color: #E3D6BF;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ==========================
+        HEADER
+        ========================*/
+        header {
+            padding: 20px 10%;
+            display:  flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-weight: 800;
+            font-size: 24px;
+        }
+
+        /* Warna teks span di header */
+        header span {
+            color: #E3D6BF
+        }
+
+        /* =========================
+        HERO SECTION (Bagian Tengan)
+        =========================*/
+        .hero {
+            flex: 1; /* Supaya memenuhi tinggi kayar */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        /* Container tombol */
+        .buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Style dasar tombol */
+        .btn {
+            padding: 15px 30px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-decoration: none;
+        }
+
+        /* Tombol utama (pink solid) */
+        .btn-primary {
+            background: #933B5B;
+            color: #E3D6BF;
+        }
+
+        /* Efek hover */
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #933B5B;
+        }
+
+        /* Tombol kedua (putih) */
+        .btn-secondary {
+            background: #E3D6BF;
+            color: #933B5B; 
+        }
+
+        .btn-secondary:hover {
+            transform: scale(1.05);
+            background: #B5728A;
+            color: #fff;
+        }
+
+        /* =========================
+        SECTION GAME CARD
+        =======================*/
+        .games-section {
+            background: #E3D6BF;
+            color: #933B5B;
+            padding: 60px 10%;
+            text-align: center;
+        }
+
+        .games-section h3 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #933B5B;
+        }
+
+        /* Grid responsive */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        /* Card game */
+        .card {
+            background: #AABAAE;
+            color: #933B5B;
+            padding: 30px;
+            border-radius: 15px;
+            transition: 0.3s ease;
+        }
+
+        /* Efek hover card */
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(147, 59, 91, 0.3);
+        }
+
+        .card a {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 20px;
+            background: #933B5B;
+            color: #E3D6BF;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        /* =========================
+            FOOTER
+        =======================*/
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #933B5B;
+            color: #E3D6BF;
+            font-size: 14px;
+        }
+
+        /* =========================
+            TOMBOL KONTROL MUSIK
+        =======================*/
+        .music-control {
+            position: fixed; /* posisi tetap */
+            bottom: 20px;
+            right: 20px;
+            background: #E3D6BF;
+            color: #933B5B;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Responsive HP */
+        @media(max-width:768px){
+            .hero h2 {
+                font-size: 32px;
+            }
+        } 
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+    AUDIO BACKGROUND MUSIC
+    autoplay = otomatis play
+    loop = diputar terus-menerus
+======================= -->
+<audio id="bgMusic" autoplay loop>
+    <source src="bgm.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+    <h1>🎮 Mini <span>Games</span></h1>
+</header>
+
+<section class="hero">
+    <h2>Play Fun Girly Mini Games ୨୧</h2>
+    <p>Enjoy cute and fun mini games. Challenge your brain in Tic Tac Toe or test your reflex in Snake Game!</p>
+
+    <div class="buttons">
+        <!-- Link menuju game -->
+         <a href="../CODING GAME right/TicTacToe/index.html" class="btn btn-primary">Play Tic Tac Toe</a>
+         <a href="../CODING GAME right/Snake/index.html" class="btn btn-secondary">Play Snake Game</a>
+    </div>
+</section>
+
+<section class="games-section">
+    <h3>♡ Choose Your Game ♡</h3>
+
+    <div class="cards">
+        <div class="card">
+            <h4>Tic Tac Toe! >___<👾</h4>
+            <p>Classic strategy game with cute vibes!</p>
+            <a href="../CODING GAME right/TicTacToe/index.html">Play Now</a>
+        </div>
+
+        <div class="card">
+            <h4>Snake Game! 3____3🐍</h4>
+            <p>Control the snake and reach high score!</p>
+            <a href="../CODING GAME right/Snake/index.html">Play Now</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Mini Games by @Canaepuy ❤️
+</footer>
+
+<!-- Tombol untuk play/pause musik -->
+ <button class="music-control" onclick="toggleMusic()">Music</button>
+
+<script>
+    // Mengambil elemen audio berdasarkan ID
+    const music = document.GetElementById("bgMusic");
+
+    // Fungsi untuk toggle mmusik
+    function toggleMusic() {
+
+        // Jika musik sedang psuse > play
+        if (music.paused) {
+            music.play();
+        }
+        // Jika musik sedang play > pause
+        else {
+            music.pause();
+        }
+    }
+</script>
+
+</body>
+</html>
